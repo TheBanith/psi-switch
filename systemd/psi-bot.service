@@ -1,0 +1,18 @@
+[Unit]
+Description=Psi Switch Telegram control bot
+After=network-online.target psi-rotator.service
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/psi-bot.env
+ExecStart=/usr/bin/python3 /usr/local/bin/psi_bot.py
+Restart=always
+RestartSec=5
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
